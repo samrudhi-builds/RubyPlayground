@@ -45,4 +45,8 @@ class CurrencyConverter
   result = converter.convert(amount_to_convert, from_currency, to_currency)
   
   # Display the result
-  puts "#{amount_to_convert} #{from_currency} is equal to #{result.round(2)} #{to_currency}"
+  if result.is_a?(String)
+    puts result
+  else
+    puts "#{amount_to_convert} #{from_currency} is equal to #{result.round(2)} #{to_currency}"
+  end
