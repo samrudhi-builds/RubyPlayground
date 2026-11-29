@@ -1,11 +1,10 @@
-def is_palindrome(str)
-    str = str.gsub(/\W/, '')
-    str == str.reverse
-end 
-print "Enter String : "
-input = gets.chomp
-if is_palindrome(input)
-    puts "#{input} is palindrome"
+print "Enter text to check: "
+input = $stdin.gets.to_s.chomp
+normalized = input.downcase.gsub(/[^[:alnum:]]/, "")
+abort "Enter text containing at least one letter or number." if normalized.empty?
+
+if normalized == normalized.reverse
+  puts "#{input} is a palindrome."
 else
-    puts "#{input} is not palindrome"
+  puts "#{input} is not a palindrome."
 end

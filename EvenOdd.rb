@@ -1,27 +1,8 @@
-print "Enter numbers separated by spaces: "
-input = gets.chomp
+print "Enter integers separated by spaces: "
+tokens = $stdin.gets.to_s.split
+numbers = tokens.map { |token| Integer(token, 10, exception: false) }
+abort "Enter one or more integers separated by spaces." if numbers.empty? || numbers.include?(nil)
 
-numbers = input.split.map(&:to_i)
-
-even_numbers = []
-odd_numbers = []
-
-numbers.each do |number|
-  if number % 2 == 0
-    even_numbers << number
-  else
-    odd_numbers << number  
-  end
-end
-
-if even_numbers.empty?
-  puts "No even numbers entered."
-else
-  puts "Even numbers: #{even_numbers.join(' ')}"
-end
-
-if odd_numbers.empty?
-  puts "No odd numbers entered."
-else
-  puts "Odd numbers: #{odd_numbers.join(' ')}"
-end
+even_numbers, odd_numbers = numbers.partition(&:even?)
+puts(even_numbers.empty? ? "No even numbers entered." : "Even numbers: #{even_numbers.join(' ')}")
+puts(odd_numbers.empty? ? "No odd numbers entered." : "Odd numbers: #{odd_numbers.join(' ')}")
