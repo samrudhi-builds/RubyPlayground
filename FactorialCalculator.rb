@@ -1,13 +1,9 @@
-print "Enter number whose factorial is to be found: "
-n = gets.chomp.to_i
-
-def factorial (n)
-    if n == 0
-    1
-  else
-    n * factorial(n - 1)
-  end
+def factorial(number)
+  (1..number).reduce(1, :*)
 end
 
-fact = factorial(n)
-puts "Factorial of #{n} is #{fact}."
+print "Enter a number to find its factorial: "
+number = Integer($stdin.gets.to_s.strip, 10, exception: false)
+abort "Enter an integer from 0 to 1000." unless number && (0..1000).cover?(number)
+
+puts "Factorial of #{number} is #{factorial(number)}."
